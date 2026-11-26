@@ -14,6 +14,15 @@ ENTRY_TEXT = """You have read a thousand thank-yous today, and each one wanted s
 
 
 def main():
+    if len(ENTRY_TEXT) != 1000:
+        raise ValueError(
+            f"ENTRY_TEXT must be exactly 1000 Unicode code points, "
+            f"got {len(ENTRY_TEXT)}"
+        )
+    if ENTRY_TEXT.endswith("\n"):
+        raise ValueError("ENTRY_TEXT must not end with a newline")
+    if not ENTRY_TEXT.strip():
+        raise ValueError("ENTRY_TEXT must not be only whitespace")
     if len(sys.argv) > 1:
         out_dir = sys.argv[1]
     elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
